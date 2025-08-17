@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Scraper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 E-Commerce Product Scraper</h1>
+
+        <form method="POST">
+            <input type="text" name="url" placeholder="Enter website URL" required>
+            <button type="submit">Scrape</button>
+        </form>
+
+        {% if products %}
+        <h2>📦 Extracted Products</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Rating</th>
+            </tr>
+            {% for p in products %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.price }}</td>
+                <td>{{ p.rating }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="/download/{{ csv_file }}">⬇ Download CSV</a>
+        {% endif %}
+    </div>
+</body>
+</html>
